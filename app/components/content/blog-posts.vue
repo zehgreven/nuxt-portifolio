@@ -14,11 +14,11 @@
         >
           <div
             :class="{
-              'text-white dark:text-gray-900': !post.displayYear,
+              'pl-10': !post.displayYear,
               'text-gray-500 dark:text-gray-400': post.displayYear,
             }"
           >
-            {{ post.year }}
+            {{ post.displayYear }}
           </div>
           <div>{{ post.title }}</div>
         </NuxtLink>
@@ -40,9 +40,8 @@ const posts = computed(() => {
   let lastYear = null;
   return result.map((post) => {
     const year = new Date(post.publishedAt).getFullYear();
-    const displayYear = year !== lastYear;
+    const displayYear = year !== lastYear ? year : null;
     post.displayYear = displayYear;
-    post.year = year;
     lastYear = year;
     return post;
   });
