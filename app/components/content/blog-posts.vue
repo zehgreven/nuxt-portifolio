@@ -1,0 +1,56 @@
+<template>
+  <section class="not-prose font-mono">
+    <h2 class="text-2xl font-semibold mb-10">Blog Posts</h2>
+    <p class="mb-10">This is the list of my recent blog posts</p>
+    <div class="column text-gray-500 dark:text-gray-400 text-sm">
+      <div>Date</div>
+      <div>Title</div>
+    </div>
+    <ul>
+      <li v-for="post in posts" :key="post.path">
+        <NuxtLink
+          :to="post.path"
+          class="column hover:bg-gray-100 dark:hover:bg-gray-800"
+        >
+          <div
+            :class="{
+              'text-white dark:text-gray-900': !post.displayYear,
+              'text-gray-500 dark:text-gray-400': post.displayYear,
+            }"
+          >
+            {{ post.year }}
+          </div>
+          <div>{{ post.title }}</div>
+        </NuxtLink>
+      </li>
+    </ul>
+  </section>
+</template>
+
+<script setup>
+const { data } = await useAsyncData("blog-list", () => {
+  return queryCollection("blog")
+    .select("title", "path", "publishedAt")
+    .order("publishedAt", "desc")
+    .all();
+});
+
+const posts = computed(() => {
+  const result = data.value || [];
+  let lastYear = null;
+  return result.map((post) => {
+    const year = new Date(post.publishedAt).getFullYear();
+    const displayYear = year !== lastYear;
+    post.displayYear = displayYear;
+    post.year = year;
+    lastYear = year;
+    return post;
+  });
+});
+</script>
+
+<style scoped>
+.column {
+  @apply flex items-center gap-8 py-2 border-b border-gray-200 dark:border-gray-700;
+}
+</style>
