@@ -20,6 +20,7 @@
     "@nuxt/content": "^3.10.0",
     "@nuxtjs/color-mode": "^4.0.0",
     "@nuxtjs/tailwindcss": "^6.14.0",
-    "@tailwindcss/typography": "^0.5.19"
+    "@tailwindcss/typography": "^0.5.19",
+    "sitemap": "^9.0.0"
   }
 }
