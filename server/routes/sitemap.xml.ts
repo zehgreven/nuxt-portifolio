@@ -2,7 +2,7 @@ import { queryCollection } from "@nuxt/content/server";
 import { SitemapStream, streamToPromise } from "sitemap";
 
 export default defineEventHandler(async (event) => {
-  const content = await queryCollection(event, "content").all();
+  const content = await queryCollection(event, "page").all();
   const blog = await queryCollection(event, "blog").all();
   const docs = await Promise.all([...content, ...blog]);
 

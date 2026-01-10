@@ -2,7 +2,7 @@ import { defineContentConfig, defineCollection, z } from "@nuxt/content";
 
 export default defineContentConfig({
   collections: {
-    content: defineCollection({
+    page: defineCollection({
       type: "page",
       source: "*.md",
     }),
