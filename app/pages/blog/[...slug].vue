@@ -6,7 +6,7 @@
       <div
         :class="{
           'col-span-6': !page?.body.toc.links.length,
-          'col-span-4': page?.body.toc.links.length,
+          'col-span-6 md:col-span-4': page?.body.toc.links.length,
         }"
       >
         <ContentRenderer v-if="page" :value="page" />
