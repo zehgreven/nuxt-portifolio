@@ -1,38 +1,52 @@
 <template>
-  <section class="not-prose font-mono">
-    <h2 class="text-2xl font-semibold mb-10">Blog Posts</h2>
-    <p class="mb-10">This is the list of my recent blog posts</p>
-    <div class="column text-gray-500 dark:text-gray-400 text-sm">
-      <div>Date</div>
-      <div>Title</div>
-    </div>
-    <ul>
-      <li v-for="post in posts" :key="post.path">
-        <NuxtLink
-          :to="post.path"
-          class="column hover:bg-gray-100 dark:hover:bg-gray-800"
-        >
-          <div
-            :class="{
-              'pl-10': !post.displayYear,
-              'text-gray-500 dark:text-gray-400': post.displayYear,
-            }"
+  <slot :posts="posts">
+    <section class="not-prose font-mono">
+      <h2 class="text-2xl font-semibold mb-10">Blog Posts</h2>
+      <p class="mb-10">This is the list of my recent blog posts</p>
+      <div class="column text-gray-500 dark:text-gray-400 text-sm">
+        <div>Date</div>
+        <div>Title</div>
+      </div>
+      <ul>
+        <li v-for="post in posts" :key="post.path">
+          <NuxtLink
+            :to="post.path"
+            class="column hover:bg-gray-100 dark:hover:bg-gray-800"
           >
-            {{ post.displayYear }}
-          </div>
-          <div>{{ post.title }}</div>
-        </NuxtLink>
-      </li>
-    </ul>
-  </section>
+            <div
+              :class="{
+                'pl-10': !post.displayYear,
+                'text-gray-500 dark:text-gray-400': post.displayYear,
+              }"
+            >
+              {{ post.displayYear }}
+            </div>
+            <div>{{ post.title }}</div>
+          </NuxtLink>
+        </li>
+      </ul>
+    </section>
+  </slot>
 </template>
 
 <script setup>
+const props = defineProps({
+  limit: {
+    type: Number,
+    default: null,
+  },
+});
+
 const { data } = await useAsyncData("blog-list", () => {
-  return queryCollection("blog")
+  const query = queryCollection("blog")
     .select("title", "path", "publishedAt")
-    .order("publishedAt", "desc")
-    .all();
+    .order("publishedAt", "desc");
+
+  if (props.limit) {
+    query.limit(props.limit);
+  }
+
+  return query.all();
 });
 
 const posts = computed(() => {
