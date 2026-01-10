@@ -39,16 +39,19 @@ const props = defineProps({
   },
 });
 
-const { data } = await useAsyncData("blog-list", () => {
-  const query = queryCollection("blog")
-    .select("title", "path", "publishedAt")
-    .order("publishedAt", "desc");
+const { data } = await useAsyncData("blog-list", async () => {
+  const query = queryCollection("blog").select("title", "path", "publishedAt");
 
   if (props.limit) {
     query.limit(props.limit);
   }
 
-  return query.all();
+  const result = await query.all();
+
+  return result.sort(
+    (a, b) =>
+      new Date(b.publishedAt).getTime() - new Date(a.publishedAt).getTime()
+  );
 });
 
 const posts = computed(() => {
