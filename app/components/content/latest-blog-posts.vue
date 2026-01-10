@@ -9,7 +9,7 @@
 <script setup>
 const props = defineProps({
   limit: {
-    type: Number,
+    type: String,
     default: null,
   },
 });
