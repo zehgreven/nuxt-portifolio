@@ -2,10 +2,6 @@
 description: A beginner's guide to getting started with Vue 3.
 image: /images/vue-logo.png
 publishedAt: 2026-01-09T18:14:00.000Z
-head:
-  meta:
-    - name: "og:image"
-      content: /images/vue-logo.png
 ---
 
 # Introduction to Vue 3
