@@ -23,7 +23,7 @@
         class="col-span-2 hidden md:block sticky top-24 self-start not-prose"
       >
         <nav>
-          <h2 class="text-sm font-semibold mb-4">On this page</h2>
+          <p class="text-sm font-semibold mb-4">On this page</p>
           <TocLinks :links="page.body.toc.links" :active-id="activeId" />
         </nav>
       </aside>
@@ -64,8 +64,10 @@ onMounted(() => {
     }
   );
 
-  const elements = document.querySelectorAll("h2, h3");
-  elements.forEach((el) => observer.observe(el));
+  setTimeout(() => {
+    const elements = document.querySelectorAll("h2, h3");
+    elements.forEach((el) => observer.observe(el));
+  }, 200);
 
   onBeforeUnmount(() => {
     observer.disconnect();
