@@ -1,5 +1,5 @@
 <template>
-  <article class="prose dark:prose-invert">
+  <article class="prose dark:prose-invert max-w-none">
     <ContentRenderer v-if="page" :value="page" />
     <p v-else>Loading...</p>
   </article>
